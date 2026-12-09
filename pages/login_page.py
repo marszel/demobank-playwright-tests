@@ -1,5 +1,4 @@
 from playwright.sync_api import Page
-from config import BASE_URL
 
 
 class LoginPage:
@@ -10,7 +9,7 @@ class LoginPage:
         self.logout_link = page.get_by_role("link", name="Wyloguj")
 
     def open(self) -> None:
-        self.page.goto(BASE_URL)
+        self.page.goto("/logowanie_etap_1.html")
 
     def login(self, login_id: str, password: str) -> None:
         self.login_id.fill(login_id)
